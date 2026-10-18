@@ -71,12 +71,53 @@ const buildOtpEmail = (otp, logoUrl, purpose = "verification") => {
   };
 };
 
-const sendEmailOtp = async (recipient, otp, purpose = "verification") => {
-  const email = process.env.email?.trim();
-  const passkey = process.env.APP_Name_Passkey;
+const sendEmail = async ({ recipient, subject, text, html }) => {
+  if (process.env.RESEND_API_KEY) {
+    const from = process.env.EMAIL_FROM;
+    if (!from) {
+      throw new Error("EMAIL_FROM is required when RESEND_API_KEY is configured");
+    }
+
+    let response;
+    try {
+      response = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from,
+          to: [recipient],
+          subject,
+          text,
+          html,
+        }),
+      });
+    } catch (cause) {
+      const error = new Error(`Resend request failed: ${cause.message}`);
+      error.code = cause.cause?.code || "ERESEND_NETWORK";
+      throw error;
+    }
+
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      const error = new Error(
+        result.message || `Resend rejected the email request (HTTP ${response.status})`,
+      );
+      error.code = "ERESEND";
+      throw error;
+    }
+    return;
+  }
+
+  const email = (process.env.EMAIL_USER || process.env.email)?.trim();
+  const passkey = process.env.EMAIL_APP_PASSWORD || process.env.APP_Name_Passkey;
 
   if (!email || !passkey) {
-    throw new Error("Email credentials are missing from backend environment");
+    throw new Error(
+      "Set RESEND_API_KEY and EMAIL_FROM, or configure EMAIL_USER and EMAIL_APP_PASSWORD for Gmail SMTP",
+    );
   }
 
   const transporter = nodemailer.createTransport({
@@ -87,18 +128,26 @@ const sendEmailOtp = async (recipient, otp, purpose = "verification") => {
     },
   });
 
-  const emailContent = buildOtpEmail(otp, getEmailLogoUrl(), purpose);
-
   await transporter.sendMail({
     from: { name: "RentBazar", address: email },
     replyTo: email,
     envelope: { from: email, to: recipient },
     to: recipient,
-    subject: emailContent.subject,
+    subject,
     headers: {
       "Auto-Submitted": "auto-generated",
       "X-Auto-Response-Suppress": "All",
     },
+    text,
+    html,
+  });
+};
+
+const sendEmailOtp = (recipient, otp, purpose = "verification") => {
+  const emailContent = buildOtpEmail(otp, getEmailLogoUrl(), purpose);
+  return sendEmail({
+    recipient,
+    subject: emailContent.subject,
     text: emailContent.text,
     html: emailContent.html,
   });
@@ -107,4 +156,4 @@ const sendEmailOtp = async (recipient, otp, purpose = "verification") => {
 const sendPasswordResetOtp = (recipient, otp) =>
   sendEmailOtp(recipient, otp, "password-reset");
 
-module.exports = { sendEmailOtp, sendPasswordResetOtp, buildOtpEmail };
+module.exports = { sendEmail, sendEmailOtp, sendPasswordResetOtp, buildOtpEmail };

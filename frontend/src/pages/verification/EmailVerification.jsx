@@ -139,7 +139,7 @@ export default function EmailVerification() {
           </label>
           <button
             disabled={isVerifying}
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#12375d] font-bold text-white disabled:opacity-60"
+            className="group flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#0879c9] to-[#18bf6f] text-sm font-bold text-white shadow-lg shadow-[#129b9d]/20 transition hover:-translate-y-0.5 hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-[#18a98a]/20"
           >
             {isVerifying ? "Verifying..." : "Verify email"}{" "}
             <ArrowRight size={17} />

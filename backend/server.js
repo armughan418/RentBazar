@@ -7,18 +7,25 @@ if (!process.env.JWT_SECRET) {
 
 const express = require("express");
 const cors = require("cors");
+const http = require("http");
+const { Server } = require("socket.io");
 const connectDB = require("./config/db");
 const userRoutes = require("./routes/userRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 const notFound = require("./middleware/notFound");
 const errorHandler = require("./middleware/errorHandler");
+const setupMeetingSocket = require("./realtime/meetingSocket");
 
 const PORT = process.env.PORT || 3000;
 
 const app = express();
-const allowedOrigins = process.env.FRONTEND_URLS.split(",").map((origin) =>
-  origin.trim(),
-);
+const allowedOrigins = (
+  process.env.FRONTEND_URLS ||
+  process.env.FRONTEND_URL ||
+  "http://localhost:5173,http://localhost:5174,http://127.0.0.1:5173,http://127.0.0.1:5174"
+)
+  .split(",")
+  .map((origin) => origin.trim());
 
 app.use(
   cors({
@@ -63,10 +70,20 @@ app.use("/api/admin", adminRoutes);
 app.use(notFound);
 app.use(errorHandler);
 
+const httpServer = http.createServer(app);
+const io = new Server(httpServer, {
+  cors: {
+    origin: allowedOrigins,
+    credentials: true,
+  },
+});
+
+setupMeetingSocket(io);
+
 async function startServer() {
   try {
     await connectDB();
-    app.listen(PORT, () => {
+    httpServer.listen(PORT, () => {
       console.log(`Server is up and running on PORT: ${PORT}`);
     });
   } catch (error) {

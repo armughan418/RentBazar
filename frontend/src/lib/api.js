@@ -15,15 +15,17 @@ if (
 
 const API_BASE_URL = configuredApiUrl.toString().replace(/\/$/, "");
 
-async function request(path, options = {}) {
+async function request(path, options = {}, authToken) {
   const headers = { ...(options.headers || {}) };
-    const token = (() => {
-    try {
-      return sessionStorage.getItem("rentbazarToken");
-    } catch {
-      return null;
-    }
-  })();
+  const token =
+    authToken ||
+    (() => {
+      try {
+        return sessionStorage.getItem("rentbazarToken");
+      } catch {
+        return null;
+      }
+    })();
 
   if (token) {
     headers.Authorization = `Bearer ${token}`;
@@ -200,3 +202,25 @@ export const resetPassword = (resetToken, password) =>
     method: "POST",
     body: JSON.stringify({ resetToken, password }),
   });
+
+export const scheduleVerificationAppointment = (scheduledAt) =>
+  request("/users/verification-appointment", {
+    method: "POST",
+    body: JSON.stringify({ scheduledAt }),
+  });
+
+export const scheduleMeetingForUser = (userId, scheduledAt, adminToken) =>
+  request(
+    `/admin/meetings/${encodeURIComponent(userId)}`,
+    {
+      method: "POST",
+      body: JSON.stringify({ scheduledAt }),
+    },
+    adminToken,
+  );
+
+export const getMeetingInvite = (token) =>
+  request(`/users/meeting/${encodeURIComponent(token)}`);
+
+export const getMeetingSocketUrl = () =>
+  API_BASE_URL.replace(/\/api\/?$/, "");

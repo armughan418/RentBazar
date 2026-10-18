@@ -15,6 +15,10 @@ const {
   resendRegistrationPhoneOtp,
   verifyRegistrationPhone,
 } = require("../controllers/registrationController");
+const {
+  createMeetingAppointment,
+  getMeetingInvite,
+} = require("../controllers/meetingController");
 const authenticateUser = require("../middleware/authenticateUser");
 const rateLimit = require("express-rate-limit");
 
@@ -108,5 +112,11 @@ router.post(
 );
 router.post("/reset-password", resetPasswordUser);
 router.get("/me", authenticateUser, getCurrentUser);
+router.post(
+  "/verification-appointment",
+  authenticateUser,
+  createMeetingAppointment,
+);
+router.get("/meeting/:token", getMeetingInvite);
 
 module.exports = router;

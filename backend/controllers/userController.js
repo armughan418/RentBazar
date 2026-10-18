@@ -18,6 +18,24 @@ const PASSWORD_RESET_OTP_RESEND_MS = 2 * 60 * 1000;
 const PASSWORD_RESET_TOKEN_TTL_MS = 10 * 60 * 1000;
 const PASSWORD_RESET_OTP_MAX_ATTEMPTS = 5;
 
+const getEmailDeliveryErrorMessage = (error) => {
+  if (error.code === "EAUTH") {
+    return "Gmail rejected SMTP authentication. Check the sender email and generate a new 16-character Google App Password.";
+  }
+  if (
+    ["ETIMEDOUT", "ECONNECTION", "ESOCKET"].includes(error.code)
+  ) {
+    return "The email server connection timed out. Render Free blocks Gmail SMTP; configure Resend email delivery or use a paid Render instance.";
+  }
+  if (error.code === "ERESEND") {
+    return "Resend could not send the email. Check the Resend API key and verified sender address in Render.";
+  }
+  if (error.code === "ERESEND_NETWORK") {
+    return "Could not connect to Resend. Check the Render service's outbound connection and try again.";
+  }
+  return "Email could not be delivered. Check the backend email settings and server logs, then try again.";
+};
+
 const buildUserResponse = (user) => {
   const safeUser = sanitizeUser(user);
   return {
@@ -188,16 +206,14 @@ const sendUserEmailOtp = async (req, res) => {
       user.emailOtpExpires = null;
       user.emailOtpLastSentAt = null;
       await user.save();
-      const authRejected = emailError.code === "EAUTH";
       console.error(
-        "Email OTP delivery failed with code:",
+        "Email OTP delivery failed:",
         emailError.code || "unknown",
+        emailError.message,
       );
       return res.status(502).json({
         success: false,
-        message: authRejected
-          ? "Gmail rejected SMTP authentication. Check the sender email and generate a new 16-character Google App Password."
-          : "Email could not be delivered. Check the backend email settings and try again.",
+        message: getEmailDeliveryErrorMessage(emailError),
       });
     }
 
@@ -344,12 +360,13 @@ const forgotPasswordUser = async (req, res) => {
       user.resetPasswordOtpAttempts = 0;
       await user.save();
       console.error(
-        "Password reset OTP delivery failed with code:",
+        "Password reset OTP delivery failed:",
         emailError.code || "unknown",
+        emailError.message,
       );
       return res.status(502).json({
         success: false,
-        message: "Email could not be delivered. Check the backend email settings and try again.",
+        message: getEmailDeliveryErrorMessage(emailError),
       });
     }
 

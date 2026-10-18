@@ -6,7 +6,7 @@ process.env.CLOUD_NAME ||= "test-cloud";
 process.env.CLOUD_API_KEY ||= "test-key";
 process.env.CLOUD_API_SECRET ||= "test-secret";
 
-const { buildOtpEmail } = require("../utils/email");
+const { buildOtpEmail, sendEmailOtp } = require("../utils/email");
 let sentOtp;
 const emailModulePath = require.resolve("../utils/email");
 const previousEmailModule = require.cache[emailModulePath];
@@ -64,8 +64,7 @@ const installUser = (value) => {
   User.findOne = (filter) => {
     if (filter.email) {
       const query = {
-        select: async () =>
-          user?.email === filter.email ? user : null,
+        select: async () => (user?.email === filter.email ? user : null),
       };
       return query;
     }
@@ -99,12 +98,76 @@ after(() => {
 
 describe("password reset email OTP", () => {
   it("creates a password reset email with the 2-minute expiry", () => {
-    const content = buildOtpEmail("123456", "https://example.com/logo", "password-reset");
+    const content = buildOtpEmail(
+      "123456",
+      "https://example.com/logo",
+      "password-reset",
+    );
 
     assert.equal(content.subject, "Your RentBazar password reset code");
     assert.match(content.text, /Expires in 2 minutes/);
     assert.match(content.html, /Reset your password/);
     assert.match(content.html, /Your password reset code/);
+  });
+
+  it("sends OTP emails through the Resend HTTP API", async () => {
+    const previousApiKey = process.env.RESEND_API_KEY;
+    const previousFrom = process.env.EMAIL_FROM;
+    const originalFetch = global.fetch;
+    let request;
+
+    process.env.RESEND_API_KEY = "test-resend-key";
+    process.env.EMAIL_FROM = "RentBazar <otp@example.com>";
+    global.fetch = async (url, options) => {
+      request = { url, options };
+      return { ok: true, json: async () => ({ id: "email-test-id" }) };
+    };
+
+    try {
+      await sendEmailOtp("person@example.com", "123456");
+    } finally {
+      global.fetch = originalFetch;
+      if (previousApiKey === undefined) delete process.env.RESEND_API_KEY;
+      else process.env.RESEND_API_KEY = previousApiKey;
+      if (previousFrom === undefined) delete process.env.EMAIL_FROM;
+      else process.env.EMAIL_FROM = previousFrom;
+    }
+
+    assert.equal(request.url, "https://api.resend.com/emails");
+    assert.equal(
+      request.options.headers.Authorization,
+      "Bearer test-resend-key",
+    );
+    assert.deepEqual(JSON.parse(request.options.body).to, [
+      "person@example.com",
+    ]);
+  });
+
+  it("returns an explicit error when Resend rejects an email", async () => {
+    const previousApiKey = process.env.RESEND_API_KEY;
+    const previousFrom = process.env.EMAIL_FROM;
+    const originalFetch = global.fetch;
+
+    process.env.RESEND_API_KEY = "test-resend-key";
+    process.env.EMAIL_FROM = "RentBazar <otp@example.com>";
+    global.fetch = async () => ({
+      ok: false,
+      status: 401,
+      json: async () => ({ message: "Invalid API key" }),
+    });
+
+    try {
+      await assert.rejects(sendEmailOtp("person@example.com", "123456"), {
+        code: "ERESEND",
+        message: "Invalid API key",
+      });
+    } finally {
+      global.fetch = originalFetch;
+      if (previousApiKey === undefined) delete process.env.RESEND_API_KEY;
+      else process.env.RESEND_API_KEY = previousApiKey;
+      if (previousFrom === undefined) delete process.env.EMAIL_FROM;
+      else process.env.EMAIL_FROM = previousFrom;
+    }
   });
 
   it("sends a hashed 2-minute OTP and does not expose it in the response", async () => {
@@ -123,7 +186,10 @@ describe("password reset email OTP", () => {
     assert.equal(response.body.resetToken, undefined);
     assert.match(sentOtp, /^\d{6}$/);
     assert.equal(account.resetPasswordOtpHash, hashToken(sentOtp));
-    assert.equal(account.resetPasswordOtpExpires.getTime(), Date.now() + 120_000);
+    assert.equal(
+      account.resetPasswordOtpExpires.getTime(),
+      Date.now() + 120_000,
+    );
     assert.equal(account.resetPasswordToken, null);
   });
 
