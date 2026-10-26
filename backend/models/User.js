@@ -16,14 +16,16 @@ const userSchema = new Schema(
       type: String,
       required: true,
       trim: true,
-      maxlength: 60,
+      minlength: 3,
+      maxlength: 50,
     },
 
     lastName: {
       type: String,
       required: true,
       trim: true,
-      maxlength: 60,
+      minlength: 3,
+      maxlength: 50,
     },
 
     age: {
@@ -120,7 +122,8 @@ const userSchema = new Schema(
     password: {
       type: String,
       required: true,
-      minlength: 7,
+      minlength: 8,
+      maxLength: 20,
       select: false,
     },
 
