@@ -104,14 +104,14 @@ export default function PhoneVerification() {
       {hasChallenge ? (
         <>
           <div className="mb-5 flex items-center gap-4 border-b border-[#e1e9ef] pb-5">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#e4f7ef] text-[#078b68]">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E8EEFF] text-[#0B3D91]">
               <Phone size={20} />
             </span>
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#08a875]">
+              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#0B3D91]">
                 Code sent to
               </p>
-              <p className="mt-1 text-sm font-bold text-[#12375d]">
+              <p className="mt-1 text-sm font-bold text-[#0A1F5C]">
                 {phone.slice(0, 4)}••••••{phone.slice(-3)}
               </p>
             </div>
@@ -119,16 +119,16 @@ export default function PhoneVerification() {
               to="/signup"
               aria-label="Correct phone number"
               title="Correct phone number"
-              className="ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#d8e3ed] text-[#52718a] transition hover:border-[#08a875] hover:text-[#08a875]"
+              className="ml-auto flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E1E6EF] bg-[#F3F5F9] text-[#0B3D91] transition hover:border-[#0B3D91] hover:bg-[#E8EEFF]"
             >
               <Pencil size={15} />
             </Link>
           </div>
-          <p className="mb-5 text-xs leading-5 text-[#71869a]">
+          <p className="mb-5 text-xs leading-5 text-[#64748B]">
             The code expires in 2 minutes. Do not share it with anyone.
           </p>
           <form onSubmit={verify} className="space-y-4">
-            <label className="block text-xs font-bold text-[#23415f]">
+            <label className="block text-[13px] font-semibold text-[#0A1F5C]">
               6-digit verification code
               <input
                 value={otp}
@@ -140,12 +140,12 @@ export default function PhoneVerification() {
                 maxLength={6}
                 placeholder="000000"
                 required
-                className="mt-2 w-full rounded-lg border border-[#d8e3ed] px-4 py-3 text-center text-lg tracking-[0.35em] outline-none transition focus:border-[#1ca88f] focus:ring-4 focus:ring-[#1ca88f]/10"
+                className="mt-2 w-full rounded-xl border border-[#E1E6EF] bg-[#F3F5F9] px-4 py-3 text-center text-lg tracking-[0.35em] text-[#111827] outline-none transition focus:border-[#0B3D91] focus:ring-2 focus:ring-[#0B3D91]/20"
               />
             </label>
             <button
               disabled={isVerifying || otp.length !== 6}
-              className="group flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-linear-to-r from-[#0879c9] to-[#18bf6f] text-sm font-bold text-white shadow-lg shadow-[#129b9d]/20 transition hover:-translate-y-0.5 hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-[#18a98a]/20 disabled:cursor-not-allowed disabled:opacity-60"
+              className="group flex h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#0B3D91] text-sm font-bold text-white shadow-[0_10px_24px_rgba(11,61,145,0.24)] transition hover:brightness-110 focus:outline-none focus:ring-4 focus:ring-[#0B3D91]/20 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isVerifying ? "Verifying..." : "Verify phone"}
               <ArrowRight
@@ -157,7 +157,7 @@ export default function PhoneVerification() {
               type="button"
               onClick={resend}
               disabled={isResending || secondsRemaining > 0}
-              className="flex w-full items-center justify-center gap-2 py-2 text-xs font-bold text-[#08a875] transition hover:text-[#087b61] disabled:cursor-not-allowed disabled:text-[#9aabb8]"
+              className="flex w-full items-center justify-center gap-2 py-2 text-xs font-bold text-[#0B3D91] transition hover:underline disabled:cursor-not-allowed disabled:text-[#9aabb8]"
             >
               <RotateCw size={14} />
               {isResending
@@ -171,7 +171,7 @@ export default function PhoneVerification() {
       ) : (
         <Link
           to="/signup"
-          className="group flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-linear-to-r from-[#0879c9] to-[#18bf6f] text-sm font-bold text-white shadow-lg shadow-[#129b9d]/20 transition hover:-translate-y-0.5 hover:shadow-xl"
+          className="group flex h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#0B3D91] text-sm font-bold text-white shadow-[0_10px_24px_rgba(11,61,145,0.24)] transition hover:brightness-110"
         >
           Return to signup <ArrowRight size={17} />
         </Link>

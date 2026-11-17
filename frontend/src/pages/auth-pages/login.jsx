@@ -1,21 +1,265 @@
 import { useState } from "react";
-import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
+import {
+  ArrowRight,
+  BadgeCheck,
+  Eye,
+  EyeOff,
+  Lock,
+  Mail,
+  MessageCircle,
+  ShieldCheck,
+} from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { loginUser } from "../../lib/api";
 
-export default function Login() {
-  const [showPassword, setShowPassword] = useState(false);
+const NAVY = "#0A1F5C";
+const BLUE = "#0B3D91";
+const GREEN = "#22B24C";
+const heading = "font-['Plus_Jakarta_Sans',sans-serif]";
+
+function Logo() {
+  return (
+    <div className="flex items-center gap-2.5">
+      <img
+        src="/images/logo.png"
+        alt=""
+        className="h-14 w-14 shrink-0 object-contain"
+      />
+      <span
+        className={`${heading} whitespace-nowrap text-[20px] font-extrabold tracking-[-0.05em]`}
+      >
+        <span className="text-white">Rent</span>
+        <span style={{ color: GREEN }}>Bazar</span>
+      </span>
+    </div>
+  );
+}
+
+function DrillIllustration() {
+  return (
+    <svg viewBox="0 0 120 90" className="h-[90px] w-[120px]" aria-hidden="true">
+      <rect x="22" y="8" width="26" height="8" rx="3" fill={GREEN} />
+      <rect x="8" y="14" width="64" height="26" rx="12" fill="#12399A" />
+      <rect x="18" y="24" width="26" height="5" rx="2.5" fill="#3B6FE0" />
+      <rect x="68" y="22" width="12" height="14" rx="2" fill="#B8BFD0" />
+      <rect x="80" y="27" width="22" height="4" rx="2" fill="#5B6B8C" />
+      <path
+        d="M20 38h26v32a6 6 0 0 1-6 6h-14a6 6 0 0 1-6-6V38Z"
+        fill="#12399A"
+      />
+      <rect x="14" y="76" width="32" height="8" rx="3" fill={GREEN} />
+    </svg>
+  );
+}
+
+function CameraIllustration() {
+  return (
+    <svg viewBox="0 0 100 70" className="h-[70px] w-[100px]" aria-hidden="true">
+      <rect x="28" y="2" width="20" height="10" rx="3" fill="#12399A" />
+      <rect x="4" y="10" width="92" height="56" rx="10" fill="#0E2A78" />
+      <circle cx="46" cy="38" r="20" fill="#1B4BC2" />
+      <circle cx="46" cy="38" r="13" fill="#0E2A78" />
+      <circle cx="46" cy="38" r="7" fill="#2D6BFF" />
+      <circle cx="42" cy="34" r="2.5" fill="#fff" opacity=".8" />
+      <circle cx="84" cy="20" r="3" fill={GREEN} />
+    </svg>
+  );
+}
+
+function HeroPanel() {
+  return (
+    <aside
+      className="relative h-[300px] w-full shrink-0 overflow-hidden rounded-b-[38px] text-white lg:h-auto lg:w-[46%] lg:rounded-none"
+      style={{
+        background:
+          "linear-gradient(145deg, #0A1F5C 0%, #123D82 68%, #08768A 100%)",
+      }}
+    >
+      <div
+        className="absolute -bottom-[260px] left-[50%] hidden h-[640px] w-[640px] rounded-full lg:block"
+        style={{ backgroundColor: "#0B3B8C" }}
+      />
+
+      <div
+        className="pointer-events-none absolute inset-0 opacity-30 lg:hidden"
+        style={{
+          backgroundImage:
+            "radial-gradient(rgba(255,255,255,.32) 1px, transparent 1px)",
+          backgroundSize: "22px 22px",
+        }}
+      />
+
+      <div className="relative z-10 flex h-full flex-col px-6 pb-8 pt-6 lg:hidden">
+        <div className="flex items-center justify-between">
+          <Link
+            to="/"
+            aria-label="RentBazar home"
+            className="rounded-lg bg-[#0A1F5C]/40 pr-2"
+          >
+            <Logo />
+          </Link>
+          <div className="flex flex-col gap-2" aria-hidden="true">
+            <span className="h-2 w-14 rounded-full bg-[#39D882]" />
+            <span className="h-2 w-20 rounded-full bg-[#39D882]" />
+            <span className="ml-4 h-2 w-11 rounded-full bg-[#39D882]" />
+          </div>
+        </div>
+
+        <div className="mt-5 max-w-[360px]">
+          <h1
+            className={`${heading} text-[30px] font-extrabold leading-[1.08] tracking-[-0.04em]`}
+          >
+            Your neighbourhood
+            <br />
+            marketplace, <span style={{ color: GREEN }}>one login away.</span>
+          </h1>
+          <p className="mt-2 text-[14px] leading-5 text-[#D4DDF2]">
+            Your chats, rentals and listings are waiting.
+          </p>
+        </div>
+      </div>
+
+      <div className="relative hidden h-full min-h-screen flex-col px-[54px] pb-12 pt-[45px] lg:flex">
+        <Logo />
+
+        <div className="relative mt-20">
+          <div className="absolute -left-[54px] top-[6px] flex flex-col gap-[7px]">
+            <span
+              className="block h-[5px] w-[42px] rounded-r-full"
+              style={{ backgroundColor: GREEN }}
+            />
+            <span
+              className="block h-[5px] w-[30px] rounded-r-full"
+              style={{ backgroundColor: GREEN }}
+            />
+            <span
+              className="block h-[5px] w-[18px] rounded-r-full"
+              style={{ backgroundColor: GREEN }}
+            />
+          </div>
+          <h1
+            className={`${heading} text-[44px] font-extrabold leading-[1.02] tracking-[-0.03em]`}
+          >
+            Your neighbourhood
+            <br />
+            marketplace, <span style={{ color: GREEN }}>one login away.</span>
+          </h1>
+          <p className="mt-4 max-w-[450px] text-[17px] leading-[26px] text-[#C7D0EA]">
+            Pick up where you left off. Your chats, rentals and listings are
+            waiting.
+          </p>
+        </div>
+
+        <div className="relative mt-9 h-[300px]">
+          {/* drill card */}
+          <div className="absolute left-0 top-0 w-[235px] overflow-hidden rounded-[20px] bg-white shadow-[0_20px_40px_rgba(0,0,0,0.25)]">
+            <div className="relative grid h-[104px] place-items-center bg-[#E6EDFA]">
+              <span className="absolute left-2.5 top-2.5 rounded-full bg-[#DDF3E3] px-2.5 py-0.5 text-[11px] font-semibold text-[#177A35]">
+                For Rent
+              </span>
+              <DrillIllustration />
+            </div>
+            <div className="px-3.5 pb-3.5 pt-3">
+              <p className="text-[14px] font-semibold text-[#111827]">
+                Bosch Cordless Drill Kit
+              </p>
+              <div className="mt-1 flex items-end justify-between">
+                <p className="text-[19px] font-bold text-[#0A1F5C]">
+                  Rs 600{" "}
+                  <span className="text-[12px] font-normal text-[#6B7280]">
+                    /day
+                  </span>
+                </p>
+                <span className="mb-1 flex items-center gap-1 text-[12px] font-semibold text-[#0B3D91]">
+                  <BadgeCheck className="h-4 w-4 fill-[#0B3D91] text-white" />{" "}
+                  Verified
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* camera card */}
+          <div className="absolute left-[309px] top-[62px] w-[193px] overflow-hidden rounded-[20px] bg-white shadow-[0_20px_40px_rgba(0,0,0,0.25)]">
+            <div className="grid h-[86px] place-items-center bg-[#DDF3E3]">
+              <CameraIllustration />
+            </div>
+            <div className="px-3.5 pb-3.5 pt-3">
+              <p className="text-[13px] font-semibold text-[#111827]">
+                Canon DSLR + lens
+              </p>
+              <p className="mt-0.5 text-[16px] font-bold text-[#0A1F5C]">
+                Rs 3,500{" "}
+                <span className="text-[11px] font-normal text-[#6B7280]">
+                  /day
+                </span>
+              </p>
+            </div>
+          </div>
+
+          {/* chat card */}
+          <div className="absolute left-[35px] top-[200px] w-[278px] rounded-[18px] bg-white p-3 shadow-[0_20px_40px_rgba(0,0,0,0.25)]">
+            <p className="w-fit rounded-xl bg-[#EEF1F7] px-3 py-2 text-[12.5px] text-[#374151]">
+              Is the drill free this Saturday?
+            </p>
+            <p
+              className="ml-auto mt-2 w-fit rounded-xl px-3 py-2 text-[12.5px] font-medium text-white"
+              style={{ backgroundColor: BLUE }}
+            >
+              Yes! Pickup from Johar Town works.
+            </p>
+          </div>
+        </div>
+
+        <ul className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-10 text-[13px] font-semibold text-[#C7D0EA]">
+          <li className="flex items-center gap-2">
+            <ShieldCheck className="h-4 w-4" style={{ color: GREEN }} />{" "}
+            Verified users
+          </li>
+          <li className="flex items-center gap-2">
+            <Lock className="h-4 w-4" style={{ color: GREEN }} /> Secure
+            checkout
+          </li>
+          <li className="flex items-center gap-2">
+            <MessageCircle className="h-4 w-4" style={{ color: GREEN }} /> Chat
+            with owners
+          </li>
+        </ul>
+      </div>
+    </aside>
+  );
+}
+
+function Field({ id, label, aside, children }) {
+  return (
+    <div>
+      <div className="mb-2 flex items-center justify-between">
+        <label
+          htmlFor={id}
+          className="text-[14px] font-semibold text-[#111827]"
+        >
+          {label}
+        </label>
+        {aside}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [show, setShow] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const navigate = useNavigate();
 
   const handleLogin = async (event) => {
     event.preventDefault();
-    setIsSubmitting(true);
+    if (isSubmitting) return;
 
+    setIsSubmitting(true);
     try {
-      const result = await loginUser({ email, password });
+      const result = await loginUser({ email: email.trim(), password });
       if (result.user && !result.user.emailVerified) {
         sessionStorage.setItem(
           "rentbazarRegistration",
@@ -29,180 +273,161 @@ export default function Login() {
         navigate("/account");
       }
     } catch {
-      // The API request displays failures through the shared toast provider.
+      // API failures are displayed through the shared toast provider.
     } finally {
       setIsSubmitting(false);
     }
   };
 
+  const inputWrap =
+    "flex h-[50px] items-center gap-3 rounded-xl border border-[#E1E6EF] bg-[#F3F5F9] px-4 text-[#4B5563] focus-within:border-[#0B3D91] focus-within:ring-2 focus-within:ring-[#0B3D91]/20";
+  const inputCls =
+    "w-full bg-transparent text-[15px] text-[#111827] outline-none placeholder:text-[#8A94A6]";
+
   return (
-    <main className="min-h-screen overflow-hidden bg-[#eef8f8] text-[#12375d] lg:grid lg:grid-cols-[1.08fr_0.92fr]">
-      <section className="relative flex h-75 min-h-75 flex-col overflow-hidden px-5 py-5 sm:h-90 sm:min-h-90 sm:px-12 lg:h-auto lg:min-h-screen lg:px-20 lg:py-12">
-        <div className="pointer-events-none absolute -left-20 top-[-7rem] h-52 w-52 rounded-full border-[1rem] border-[#1cb7ad]/20 lg:-left-28 lg:top-[-8rem] lg:h-72 lg:w-72 lg:border-[1.4rem]" />
-        <div className="pointer-events-none absolute -right-24 top-[-7rem] h-52 w-52 rounded-full border-[1rem] border-[#39d6a1]/35 lg:-right-32 lg:top-[-8rem] lg:h-72 lg:w-72 lg:border-[1.4rem]" />
-        <div className="pointer-events-none absolute bottom-[-11rem] left-[-5rem] h-56 w-56 rounded-full border-[1.2rem] border-[#2acb9f]/30 bg-[#e5fbf2] lg:bottom-[-15rem] lg:left-[-7rem] lg:h-[30rem] lg:w-[30rem] lg:border-[1.8rem]" />
-        <div className="pointer-events-none absolute bottom-[-8rem] right-[-8rem] h-48 w-48 rounded-full border-[1rem] border-[#5ad7b5]/25 bg-[#e0f8f3] lg:bottom-[-10rem] lg:right-[-11rem] lg:h-[26rem] lg:w-[26rem] lg:border-[1.4rem]" />
-        <div className="pointer-events-none absolute left-0 top-[42%] h-2 w-8 rotate-[-38deg] rounded-full bg-[#63d792] sm:h-3 sm:w-12" />
-        <div className="pointer-events-none absolute left-8 top-[48%] h-2 w-8 rotate-[-35deg] rounded-full bg-[#28b7d0] sm:h-3 sm:w-12" />
+    <div className="flex min-h-screen flex-col bg-[#F4F7FC] font-['Inter',sans-serif] text-[#111827] lg:flex-row">
+      <HeroPanel />
 
-        <Link to="/" className="relative z-10 flex w-fit items-center gap-2">
-          <img
-            src="/images/logo.png"
-            alt="RentBazar"
-            className="h-10 w-10 object-contain sm:h-14 sm:w-14"
-          />
-          <span className="text-xl font-extrabold tracking-[-0.06em] text-[#12375d] sm:text-3xl">
-            Rent<span className="text-[#12b88d]">Bazar</span>
-          </span>
-        </Link>
+      <main
+        className="relative z-10 -mt-10 flex min-h-[calc(100vh-260px)] flex-1 flex-col overflow-hidden rounded-t-[28px] px-5 pb-4 pt-0 sm:px-10 lg:mt-0 lg:min-h-screen lg:rounded-none lg:px-12 lg:py-8"
+        style={{
+          background:
+            "linear-gradient(135deg, #F2F5FC 0%, #F4F7FC 58%, #DDF4EB 100%)",
+        }}
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-36 -top-44 h-[340px] w-[340px] rounded-full border border-[#CBD7EB]/70"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-40 -right-32 h-[390px] w-[390px] rounded-full border-[34px] border-[#DDE7F4]/70"
+        />
+        <img
+          src="/images/logo.png"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-16 -right-20 z-0 hidden w-[430px] opacity-[0.07] lg:block"
+        />
 
-        <p className="relative z-10 mt-4 hidden pl-14 text-xs font-semibold tracking-[0.16em] text-[#12a982] sm:block sm:pl-16 lg:mt-4">
-          YOUR SPACE. YOUR CHOICE.
-        </p>
+        <div className="relative z-10 flex flex-1 items-start justify-center py-0 lg:items-center lg:py-8">
+          <div className="w-full max-w-[440px] rounded-[24px] border border-[#E6EBF3] border-t-4 border-t-[#22B24C] bg-white px-5 py-7 shadow-[0_24px_70px_rgba(10,31,92,0.10)] sm:px-10 sm:py-10">
+            <h2
+              className={`${heading} text-left text-[26px] font-extrabold tracking-[-0.03em] sm:text-[32px] lg:text-center lg:text-[36px]`}
+              style={{ color: NAVY }}
+            >
+              Welcome back
+            </h2>
+            <p className="mt-1 text-left text-[14px] leading-6 text-[#4B5563] sm:text-[15px] lg:text-center">
+              Sign in to continue to your RentBazar account.
+            </p>
 
-        <div className="relative z-10 mx-auto flex w-full max-w-[22rem] flex-1 items-end justify-center sm:max-w-[30rem] lg:mt-0 lg:max-w-[40rem]">
-          <img
-            src="/images/tech-travel.png"
-            alt="Laptop, camera, travel bag and other rentable items"
-            className="max-h-48 w-full object-contain drop-shadow-[0_14px_18px_rgba(22,82,98,0.18)] sm:max-h-60 lg:max-h-[27rem]"
-          />
-        </div>
+            <form
+              onSubmit={handleLogin}
+              className="mt-5 space-y-4 sm:mt-8 sm:space-y-5"
+            >
+              <Field id="login-email" label="Email address">
+                <div className={inputWrap}>
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#E8EEFF] text-[#0B3D91]">
+                    <Mail className="h-[18px] w-[18px]" />
+                  </span>
+                  <input
+                    id="login-email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@example.com"
+                    autoComplete="email"
+                    required
+                    className={inputCls}
+                  />
+                </div>
+              </Field>
 
-        <p className="relative z-10 hidden max-w-md text-sm font-semibold text-[#617b8e] lg:hidden">
-          Everything you need, available when you need it.
-        </p>
-      </section>
+              <Field
+                id="login-password"
+                label="Password"
+                aside={
+                  <Link
+                    to="/forgot-password"
+                    className="text-[14px] font-semibold text-[#0B3D91] hover:underline"
+                  >
+                    Forgot password?
+                  </Link>
+                }
+              >
+                <div className={inputWrap}>
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#E8EEFF] text-[#0B3D91]">
+                    <Lock className="h-[18px] w-[18px]" />
+                  </span>
+                  <input
+                    id="login-password"
+                    type={show ? "text" : "password"}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Enter your password"
+                    autoComplete="current-password"
+                    required
+                    className={inputCls}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShow((s) => !s)}
+                    aria-label={show ? "Hide password" : "Show password"}
+                    className="text-[#71809A] hover:text-[#0B3D91]"
+                  >
+                    {show ? (
+                      <EyeOff className="h-5 w-5" />
+                    ) : (
+                      <Eye className="h-5 w-5" />
+                    )}
+                  </button>
+                </div>
+              </Field>
 
-      <section className="relative flex min-h-[604px] items-start justify-center overflow-hidden bg-[#f4fbff] px-0 pb-8 sm:px-10 lg:min-h-screen lg:items-center lg:px-16 lg:py-10">
-        <div className="pointer-events-none absolute right-[-8rem] top-[-8rem] h-72 w-72 rounded-full border border-[#9be6d1]/40" />
-        <div className="pointer-events-none absolute bottom-[-8rem] left-[-8rem] h-64 w-64 rounded-full border border-[#9be6d1]/40" />
-        <div className="pointer-events-none absolute -bottom-36 right-[-5rem] h-72 w-72 rounded-full border-[1.2rem] border-[#7be0ae]/35 bg-[#e2faf1]" />
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="flex h-[52px] w-full items-center justify-center gap-2 rounded-xl text-[16px] font-semibold text-white shadow-[0_10px_24px_rgba(11,61,145,0.28)] transition hover:brightness-110 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-70"
+                style={{ backgroundColor: BLUE }}
+              >
+                {isSubmitting ? "Signing in..." : "Log in"}
+                {!isSubmitting && <ArrowRight className="h-4 w-4" />}
+              </button>
+            </form>
 
-        <div className="relative z-10 w-full max-w-none rounded-t-[1.4rem] bg-white px-6 py-7 shadow-[0_18px_50px_rgba(36,103,137,0.12)] sm:rounded-[1.4rem] sm:px-8 sm:py-9 lg:max-w-[27rem]">
-          <div className="mb-7 hidden justify-center sm:flex">
-            <div className="flex items-center gap-2">
-              <img
-                src="/images/logo.png"
-                alt="RentBazar"
-                className="h-11 w-11 object-contain"
-              />
-              <span className="text-2xl font-extrabold tracking-[-0.06em] text-[#12375d]">
-                Rent<span className="text-[#12b88d]">Bazar</span>
-              </span>
-            </div>
-          </div>
-
-          <div className="mb-7">
-            <h1 className="text-3xl font-extrabold tracking-[-0.04em] text-[#12375d] sm:text-4xl flex justify-center items-center">
-              Welcome <span className="ml-1 text-[#10b98d]">Back</span>
-            </h1>
-            <p className="mt-2 text-sm text-[#71869a] flex justify-center">
-              Log in to continue to your account
+            <p className="mt-5 text-center text-[14px] text-[#71809A] sm:mt-6">
+              New to RentBazar?{" "}
+              <Link
+                to="/signup"
+                className="font-bold text-[#0B3D91] hover:underline"
+              >
+                Create an account
+              </Link>
             </p>
           </div>
-
-          <form onSubmit={handleLogin} className="space-y-4">
-            <div>
-              <label
-                htmlFor="email"
-                className="mb-2 block text-xs font-bold text-[#23415f]"
-              >
-                Email Address
-              </label>
-              <div className="flex items-center rounded-lg border border-[#d8e3ed] bg-white transition focus-within:border-[#1ca88f] focus-within:ring-4 focus-within:ring-[#1ca88f]/10">
-                <Mail className="ml-3 h-4 w-4 shrink-0 text-[#7c91a4]" />
-                <input
-                  id="email"
-                  type="email"
-                  name="email"
-                  autoComplete="email"
-                  placeholder="you@example.com"
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
-                  required
-                  className="w-full bg-transparent px-3 py-3 text-xs text-[#12375d] outline-none placeholder:text-[#a2b2c0]"
-                />
-              </div>
-            </div>
-
-            <div>
-              <div className="mb-2 flex items-center justify-between gap-3">
-                <label
-                  htmlFor="password"
-                  className="text-xs font-bold text-[#23415f]"
-                >
-                  Password
-                </label>
-                <Link
-                  to="/forgot-password"
-                  className="text-[10px] font-bold text-[#08a875] transition hover:text-[#087b61]"
-                >
-                  Forgot Password?
-                </Link>
-              </div>
-              <div className="flex items-center rounded-lg border border-[#d8e3ed] bg-white transition focus-within:border-[#1ca88f] focus-within:ring-4 focus-within:ring-[#1ca88f]/10">
-                <LockKeyhole className="ml-3 h-4 w-4 shrink-0 text-[#7c91a4]" />
-                <input
-                  id="password"
-                  type={showPassword ? "text" : "password"}
-                  name="password"
-                  autoComplete="current-password"
-                  placeholder="Enter your password"
-                  value={password}
-                  onChange={(event) => setPassword(event.target.value)}
-                  required
-                  className="w-full min-w-0 bg-transparent px-3 py-3 text-xs text-[#12375d] outline-none placeholder:text-[#a2b2c0]"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="mr-3 shrink-0 text-[#7c91a4] transition hover:text-[#0785b5] focus:outline-none focus-visible:text-[#0785b5]"
-                >
-                  {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
-                </button>
-              </div>
-            </div>
-
-            <label className="flex cursor-pointer items-center gap-2 text-xs text-[#63798c]">
-              <input
-                type="checkbox"
-                name="remember"
-                className="h-4 w-4 accent-[#087dce]"
-              />
-              Remember me
-            </label>
-
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="group flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#0879c9] to-[#18bf6f] text-sm font-bold text-white shadow-lg shadow-[#129b9d]/20 transition hover:-translate-y-0.5 hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-[#18a98a]/20"
-            >
-              {isSubmitting ? "Signing in..." : "Log In"}
-              <ArrowRight
-                size={17}
-                className="transition-transform group-hover:translate-x-1"
-              />
-            </button>
-          </form>
-
-          <div className="my-5 flex items-center gap-3">
-            <div className="h-px flex-1 bg-[#e1e9ef]" />
-            <span className="text-[10px] font-semibold text-[#9aabb8]">Or</span>
-            <div className="h-px flex-1 bg-[#e1e9ef]" />
-          </div>
-
-          <p className="rounded-lg bg-[#f4f8fb] px-3 py-3 text-center text-[10px] text-[#6e8292]">
-            Don&apos;t have an account?{" "}
-            <Link
-              to="/signup"
-              className="font-bold text-[#08a875] transition hover:text-[#087b61]"
-            >
-              Sign Up <ArrowRight className="inline-block" size={12} />
-            </Link>
-          </p>
         </div>
-      </section>
-    </main>
+
+        <ul className="mx-auto flex max-w-[440px] flex-wrap items-center justify-center gap-x-5 gap-y-2 py-2 text-[12px] font-medium text-[#45617B] lg:hidden">
+          <li className="flex items-center gap-1.5">
+            <ShieldCheck className="h-4 w-4 text-[#08A875]" />
+            Verified users
+          </li>
+          <li className="flex items-center gap-1.5">
+            <Lock className="h-4 w-4 text-[#08A875]" />
+            Secure checkout
+          </li>
+          <li className="flex items-center gap-1.5">
+            <MessageCircle className="h-4 w-4 text-[#08A875]" />
+            Chat with owners
+          </li>
+        </ul>
+
+        <footer className="flex items-center justify-center py-2 text-[12px] text-[#8795AA] lg:hidden">
+          © 2026 RentBazar
+        </footer>
+      </main>
+    </div>
   );
 }
+export default Login;

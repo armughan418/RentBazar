@@ -298,7 +298,7 @@ export default function MeetingAccess() {
     >
       {invite && (
         <p className="mb-5 flex items-center gap-2 rounded-lg bg-[#f4f8fb] p-3 text-sm font-semibold text-[#52718a]">
-          <CalendarClock size={18} className="shrink-0 text-[#08a875]" />
+          <CalendarClock size={18} className="shrink-0 text-[#0B3D91]" />
           {new Intl.DateTimeFormat("en-PK", {
             dateStyle: "full",
             timeStyle: "short",
@@ -319,7 +319,7 @@ export default function MeetingAccess() {
       {isInCall ? (
         <div className="space-y-4">
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="relative aspect-video overflow-hidden rounded-xl bg-[#12375d]">
+            <div className="relative aspect-video overflow-hidden rounded-xl bg-[#0A1F5C]">
               <video
                 ref={localVideoRef}
                 autoPlay
@@ -331,7 +331,7 @@ export default function MeetingAccess() {
                 You
               </span>
             </div>
-            <div className="relative aspect-video overflow-hidden rounded-xl bg-[#12375d]">
+            <div className="relative aspect-video overflow-hidden rounded-xl bg-[#0A1F5C]">
               <video
                 ref={remoteVideoRef}
                 autoPlay
@@ -343,7 +343,7 @@ export default function MeetingAccess() {
               </span>
             </div>
           </div>
-          <p role="status" className="text-center text-sm text-[#52718a]">
+          <p role="status" className="text-center text-sm text-[#64748B]">
             {callState === "waiting"
               ? "You are in the meeting. The other participant has not joined yet."
               : callState === "ending"
@@ -352,7 +352,7 @@ export default function MeetingAccess() {
                   ? "Video call connected."
                   : "Connecting video and audio..."}
           </p>
-          <div className="flex items-center justify-center gap-3 text-xs text-[#71869a]">
+          <div className="flex items-center justify-center gap-3 text-xs text-[#71809A]">
             <Video size={15} /> Camera on <Mic size={15} /> Microphone on
           </div>
           <button
@@ -365,30 +365,30 @@ export default function MeetingAccess() {
           </button>
         </div>
       ) : callState === "loading" ? (
-        <p role="status" className="text-center text-sm text-[#71869a]">
+        <p role="status" className="text-center text-sm text-[#64748B]">
           Loading secure meeting...
         </p>
       ) : callState === "unavailable" || callState === "ended" ? (
-        <p role="status" className="rounded-xl bg-[#f4f8fb] p-5 text-center text-sm text-[#52718a]">
+        <p role="status" className="rounded-xl border border-[#E6EBF3] bg-[#F3F5F9] p-5 text-center text-sm text-[#64748B]">
           {callState === "ended"
             ? "This meeting has ended."
             : "This meeting link is invalid or no longer available."}
         </p>
       ) : invite && hasExpired ? (
-        <p role="status" className="rounded-xl bg-[#f4f8fb] p-5 text-center text-sm text-[#52718a]">
+        <p role="status" className="rounded-xl border border-[#E6EBF3] bg-[#F3F5F9] p-5 text-center text-sm text-[#64748B]">
           This meeting link has expired. Please contact RentBazar support to
           schedule another meeting.
         </p>
       ) : invite && !isTimeToJoin ? (
-        <div className="rounded-xl border border-[#dcebef] bg-[#f8fbfc] p-6 text-center">
-          <CalendarClock className="mx-auto text-[#08a875]" size={34} />
-          <h3 className="mt-3 text-lg font-bold text-[#12375d]">
+        <div className="rounded-xl border border-[#E6EBF3] bg-[#F7F9FD] p-6 text-center">
+          <CalendarClock className="mx-auto text-[#0B3D91]" size={34} />
+          <h3 className="mt-3 text-lg font-bold text-[#0A1F5C]">
             Meeting starts in
           </h3>
-          <p className="mt-2 font-mono text-3xl font-extrabold text-[#087b61]">
+          <p className="mt-2 font-mono text-3xl font-extrabold text-[#0B3D91]">
             {formatCountdown(remainingTime)}
           </p>
-          <p className="mt-3 text-sm text-[#71869a]">
+          <p className="mt-3 text-sm text-[#64748B]">
             Your meeting has not started yet. Please join at the scheduled time.
           </p>
         </div>
@@ -396,7 +396,7 @@ export default function MeetingAccess() {
         <button
           type="button"
           onClick={startCall}
-          className="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#0879c9] to-[#18bf6f] text-sm font-bold text-white"
+          className="flex h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#0B3D91] text-sm font-bold text-white shadow-[0_10px_24px_rgba(11,61,145,0.24)] transition hover:brightness-110"
         >
           <Video size={18} /> Join verification meeting
         </button>

@@ -76,16 +76,16 @@ export default function ForgotPassword() {
       title="A fresh start, just a step away."
       description="Get back to your RentBazar account and continue finding what you need."
     >
-      <section className="mx-auto w-full max-w-md rounded-2xl bg-white p-7 shadow-[0_18px_50px_rgba(36,103,137,0.12)] sm:p-9">
+      <section className="mx-auto w-full max-w-md rounded-[24px] border border-[#E6EBF3] border-t-4 border-t-[#22B24C] bg-white p-6 shadow-[0_24px_70px_rgba(10,31,92,0.10)] sm:p-9">
         <Link
           to="/"
           aria-label="Back to login"
-          className="mb-8 flex h-10 w-10 items-center justify-center rounded-full border border-[#d8e3ed] text-[#52718a] hover:border-[#08a875] hover:text-[#08a875]"
+        className="mb-7 flex h-10 w-10 items-center justify-center rounded-xl border border-[#E1E6EF] bg-[#F3F5F9] text-[#0B3D91] transition hover:border-[#0B3D91] hover:bg-[#E8EEFF]"
         >
           <ArrowLeft size={17} />
         </Link>
-        <h1 className="text-3xl font-extrabold">Reset your password</h1>
-        <p className="mt-2 text-sm text-[#71869a]">
+        <h1 className="text-[26px] font-extrabold tracking-[-0.03em] text-[#0A1F5C] sm:text-3xl">Reset your password</h1>
+        <p className="mt-2 text-sm leading-6 text-[#64748B]">
           {codeSent
             ? "Enter the 6-digit code sent to your email. The code is valid for 2 minutes."
             : "Enter the email address associated with your account. We will email you a 2-minute reset code."}
@@ -93,13 +93,13 @@ export default function ForgotPassword() {
 
         <form
           onSubmit={codeSent ? handleVerifyCode : handleSendCode}
-          className="mt-7 space-y-4"
+          className="mt-7 space-y-5"
         >
-          <label htmlFor="reset-email" className="block text-xs font-bold">
+          <label htmlFor="reset-email" className="block text-[13px] font-semibold text-[#0A1F5C]">
             Email address
           </label>
-          <div className="flex items-center rounded-lg border border-[#d8e3ed] focus-within:border-[#1ca88f]">
-            <Mail className="ml-3 h-4 w-4 shrink-0 text-[#7c91a4]" />
+          <div className="flex h-[50px] items-center rounded-xl border border-[#E1E6EF] bg-[#F3F5F9] transition focus-within:border-[#0B3D91] focus-within:ring-2 focus-within:ring-[#0B3D91]/20">
+            <Mail className="ml-4 h-4 w-4 shrink-0 text-[#0B3D91]" />
             <input
               id="reset-email"
               type="email"
@@ -108,12 +108,12 @@ export default function ForgotPassword() {
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               placeholder="you@example.com"
-              className="w-full bg-transparent px-3 py-3 text-sm outline-none"
+              className="w-full bg-transparent px-3 py-3 text-sm text-[#111827] outline-none placeholder:text-[#8A94A6]"
               readOnly={codeSent}
             />
           </div>
           {codeSent && (
-            <label htmlFor="reset-otp" className="block text-xs font-bold">
+            <label htmlFor="reset-otp" className="block text-[13px] font-semibold text-[#0A1F5C]">
               6-digit email code
               <input
                 id="reset-otp"
@@ -127,14 +127,14 @@ export default function ForgotPassword() {
                   setOtp(event.target.value.replace(/\D/g, "").slice(0, 6))
                 }
                 placeholder="000000"
-                className="mt-2 w-full rounded-lg border border-[#d8e3ed] px-4 py-3 text-center text-lg tracking-[0.35em] outline-none transition focus:border-[#1ca88f]"
+                className="mt-2 w-full rounded-xl border border-[#E1E6EF] bg-[#F3F5F9] px-4 py-3 text-center text-lg tracking-[0.35em] text-[#111827] outline-none transition focus:border-[#0B3D91] focus:ring-2 focus:ring-[#0B3D91]/20"
               />
             </label>
           )}
           <button
             type="submit"
             disabled={isSubmitting}
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-linear-to-r from-[#0879c9] to-[#18bf6f] text-sm font-bold text-white disabled:opacity-60"
+            className="flex h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#0B3D91] text-sm font-bold text-white shadow-[0_10px_24px_rgba(11,61,145,0.24)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSubmitting
               ? codeSent
@@ -150,7 +150,7 @@ export default function ForgotPassword() {
               type="button"
               onClick={sendCode}
               disabled={isSubmitting || secondsRemaining > 0}
-              className="w-full py-2 text-xs font-bold text-[#08a875] disabled:cursor-not-allowed disabled:text-[#9aabb8]"
+              className="w-full py-2 text-xs font-bold text-[#0B3D91] disabled:cursor-not-allowed disabled:text-[#9aabb8]"
             >
               {secondsRemaining > 0
                 ? `Resend code in ${String(Math.floor(secondsRemaining / 60)).padStart(2, "0")}:${String(secondsRemaining % 60).padStart(2, "0")}`

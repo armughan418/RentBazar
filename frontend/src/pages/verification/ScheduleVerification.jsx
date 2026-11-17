@@ -59,7 +59,7 @@ export default function ScheduleVerification() {
           Preferred date
           <span className="relative mt-2 block">
             <CalendarDays
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#08a875]"
+              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#0B3D91]"
               size={18}
             />
             <input
@@ -70,7 +70,7 @@ export default function ScheduleVerification() {
               onChange={(event) => setDate(event.target.value)}
               onClick={(event) => event.currentTarget.showPicker?.()}
               required
-              className="w-full cursor-pointer rounded-lg border border-[#d8e3ed] bg-white px-10 py-3 text-sm outline-none transition hover:border-[#1ca88f] focus:border-[#1ca88f] focus:ring-4 focus:ring-[#1ca88f]/10"
+              className="w-full cursor-pointer rounded-xl border border-[#E1E6EF] bg-[#F3F5F9] px-10 py-3 text-sm text-[#111827] outline-none transition hover:border-[#0B3D91] focus:border-[#0B3D91] focus:ring-2 focus:ring-[#0B3D91]/20"
             />
           </span>
         </label>
@@ -78,7 +78,7 @@ export default function ScheduleVerification() {
           Preferred time
           <span className="relative mt-2 block">
             <Clock3
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#08a875]"
+              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#0B3D91]"
               size={18}
             />
             <input
@@ -91,13 +91,13 @@ export default function ScheduleVerification() {
               onChange={(event) => setTime(event.target.value)}
               onClick={(event) => event.currentTarget.showPicker?.()}
               required
-              className="w-full cursor-pointer rounded-lg border border-[#d8e3ed] bg-white px-10 py-3 text-sm outline-none transition hover:border-[#1ca88f] focus:border-[#1ca88f] focus:ring-4 focus:ring-[#1ca88f]/10"
+              className="w-full cursor-pointer rounded-xl border border-[#E1E6EF] bg-[#F3F5F9] px-10 py-3 text-sm text-[#111827] outline-none transition hover:border-[#0B3D91] focus:border-[#0B3D91] focus:ring-2 focus:ring-[#0B3D91]/20"
             />
           </span>
         </label>
         <button
           disabled={isScheduling}
-          className="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#0879c9] to-[#18bf6f] font-bold text-white disabled:opacity-60"
+          className="flex h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#0B3D91] font-bold text-white shadow-[0_10px_24px_rgba(11,61,145,0.24)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isScheduling ? "Scheduling..." : "Confirm appointment"}{" "}
           <CalendarDays size={17} />
