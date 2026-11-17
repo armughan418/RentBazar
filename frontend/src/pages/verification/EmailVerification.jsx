@@ -98,19 +98,19 @@ export default function EmailVerification() {
       brandDescription="Confirm your email address to keep your RentBazar account secure and continue setup."
     >
       <div className="mb-5 flex items-center gap-4 border-b border-[#e1e9ef] pb-5">
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#e4f7ef] text-[#078b68]">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E8EEFF] text-[#0B3D91]">
           <Mail size={21} />
         </span>
         <div className="min-w-0">
-          <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#08a875]">
+          <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#0B3D91]">
             {sent ? "Code sent to" : "Email to verify"}
           </p>
-          <p className="mt-1 break-all text-sm font-bold text-[#12375d]">
+          <p className="mt-1 break-all text-sm font-bold text-[#0A1F5C]">
             {email}
           </p>
         </div>
       </div>
-      <p className="mb-5 text-xs leading-5 text-[#71869a]">
+      <p className="mb-5 text-xs leading-5 text-[#64748B]">
         The code expires in 2 minutes. Check your inbox, including Spam or Junk,
         and do not share it with anyone.
       </p>
@@ -119,13 +119,13 @@ export default function EmailVerification() {
           type="button"
           onClick={requestOtp}
           disabled={isSending}
-          className="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-linear-to-r from-[#0879c9] to-[#18bf6f] font-bold text-white"
+          className="flex h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#0B3D91] font-bold text-white shadow-[0_10px_24px_rgba(11,61,145,0.24)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isSending ? "Sending..." : "Send email OTP"} <ArrowRight size={17} />
         </button>
       ) : (
         <form onSubmit={verify} className="space-y-4">
-          <label className="block text-xs font-bold">
+          <label           className="block text-[13px] font-semibold text-[#0A1F5C]">
             6-digit OTP
             <input
               value={otp}
@@ -134,12 +134,12 @@ export default function EmailVerification() {
               }}
               inputMode="numeric"
               placeholder="000000"
-              className="mt-2 w-full rounded-lg border border-[#d8e3ed] px-4 py-3 text-center text-lg tracking-[0.35em] outline-none focus:border-[#1ca88f]"
+              className="mt-2 w-full rounded-xl border border-[#E1E6EF] bg-[#F3F5F9] px-4 py-3 text-center text-lg tracking-[0.35em] text-[#111827] outline-none transition focus:border-[#0B3D91] focus:ring-2 focus:ring-[#0B3D91]/20"
             />
           </label>
           <button
             disabled={isVerifying}
-            className="group flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#0879c9] to-[#18bf6f] text-sm font-bold text-white shadow-lg shadow-[#129b9d]/20 transition hover:-translate-y-0.5 hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-[#18a98a]/20"
+            className="group flex h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#0B3D91] text-sm font-bold text-white shadow-[0_10px_24px_rgba(11,61,145,0.24)] transition hover:brightness-110 focus:outline-none focus:ring-4 focus:ring-[#0B3D91]/20 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isVerifying ? "Verifying..." : "Verify email"}{" "}
             <ArrowRight size={17} />
@@ -148,7 +148,7 @@ export default function EmailVerification() {
             type="button"
             onClick={requestOtp}
             disabled={isSending || !countdownReady || remainingSeconds > 0}
-            className="w-full text-xs font-semibold text-[#08a875] disabled:opacity-60"
+            className="w-full text-xs font-semibold text-[#0B3D91] disabled:opacity-60"
           >
             {isSending
               ? "Sending..."

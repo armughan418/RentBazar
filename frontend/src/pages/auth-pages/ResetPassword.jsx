@@ -59,33 +59,33 @@ export default function ResetPassword() {
       title="A fresh start, just a step away."
       description="Choose a new password to keep your RentBazar account secure."
     >
-      <section className="mx-auto w-full max-w-md rounded-2xl bg-white p-7 shadow-[0_18px_50px_rgba(36,103,137,0.12)] sm:p-9">
+      <section className="mx-auto w-full max-w-md rounded-[24px] border border-[#E6EBF3] border-t-4 border-t-[#22B24C] bg-white p-6 shadow-[0_24px_70px_rgba(10,31,92,0.10)] sm:p-9">
         <Link
           to="/"
           aria-label="Back to login"
-          className="mb-8 flex h-10 w-10 items-center justify-center rounded-full border border-[#d8e3ed] text-[#52718a] hover:border-[#08a875] hover:text-[#08a875]"
+          className="mb-7 flex h-10 w-10 items-center justify-center rounded-xl border border-[#E1E6EF] bg-[#F3F5F9] text-[#0B3D91] transition hover:border-[#0B3D91] hover:bg-[#E8EEFF]"
         >
           <ArrowLeft size={17} />
         </Link>
-        <h1 className="text-3xl font-extrabold">
+        <h1 className="text-[26px] font-extrabold tracking-[-0.03em] text-[#0A1F5C] sm:text-3xl">
           {isComplete ? "Password updated" : "Choose a new password"}
         </h1>
         {!resetToken && !isComplete ? (
-          <div className="mt-3 text-sm text-[#71869a]">
+          <div className="mt-3 text-sm leading-6 text-[#64748B]">
             <p>Verify the reset code sent to your email before changing your password.</p>
-            <Link className="mt-3 inline-block font-bold text-[#08a875]" to="/forgot-password">
+            <Link className="mt-3 inline-block font-bold text-[#0B3D91] hover:underline" to="/forgot-password">
               Request a reset code
             </Link>
           </div>
         ) : isComplete ? (
-          <p className="mt-3 text-sm text-[#71869a]">
+          <p className="mt-3 text-sm leading-6 text-[#64748B]">
             Your password has been changed.{" "}
-            <Link className="font-bold text-[#08a875]" to="/">
+            <Link className="font-bold text-[#0B3D91] hover:underline" to="/">
               Log in
             </Link>
           </p>
         ) : (
-          <form onSubmit={handleSubmit} className="mt-7 space-y-4">
+          <form onSubmit={handleSubmit} className="mt-7 space-y-5">
             <PasswordInput
               id="new-password"
               label="New password"
@@ -101,7 +101,7 @@ export default function ResetPassword() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="h-12 w-full rounded-lg bg-linear-to-r from-[#0879c9] to-[#18bf6f] text-sm font-bold text-white disabled:opacity-60"
+              className="h-[52px] w-full rounded-xl bg-[#0B3D91] text-sm font-bold text-white shadow-[0_10px_24px_rgba(11,61,145,0.24)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isSubmitting ? "Updating..." : "Update password"}
             </button>
@@ -114,10 +114,10 @@ export default function ResetPassword() {
 
 function PasswordInput({ id, label, value, onChange }) {
   return (
-    <label htmlFor={id} className="block text-xs font-bold">
+    <label htmlFor={id} className="block text-[13px] font-semibold text-[#0A1F5C]">
       {label}
-      <span className="mt-2 flex items-center rounded-lg border border-[#d8e3ed] focus-within:border-[#1ca88f]">
-        <LockKeyhole className="ml-3 h-4 w-4 shrink-0 text-[#7c91a4]" />
+      <span className="mt-2 flex h-[50px] items-center rounded-xl border border-[#E1E6EF] bg-[#F3F5F9] transition focus-within:border-[#0B3D91] focus-within:ring-2 focus-within:ring-[#0B3D91]/20">
+        <LockKeyhole className="ml-4 h-4 w-4 shrink-0 text-[#0B3D91]" />
         <input
           id={id}
           type="password"
@@ -125,7 +125,7 @@ function PasswordInput({ id, label, value, onChange }) {
           required
           value={value}
           onChange={(event) => onChange(event.target.value)}
-          className="w-full bg-transparent px-3 py-3 text-sm outline-none"
+          className="w-full bg-transparent px-3 py-3 text-sm text-[#111827] outline-none"
         />
       </span>
     </label>

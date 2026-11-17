@@ -14,16 +14,16 @@ export default function VerificationTimeline({ currentStep }) {
           <div key={label} className="relative text-center">
             {index > 0 && (
               <span
-                className={`absolute right-1/2 top-4 -z-0 h-0.5 w-full ${complete || current ? "bg-[#12b88d]" : "bg-[#dcebef]"}`}
+                className={`absolute right-1/2 top-4 -z-0 h-0.5 w-full ${complete || current ? "bg-[#0B3D91]" : "bg-[#dce4ef]"}`}
               />
             )}
             <span
-              className={`relative z-10 mx-auto flex h-8 w-8 items-center justify-center rounded-full border-2 text-[10px] font-bold sm:text-xs ${complete ? "border-[#12b88d] bg-[#12b88d] text-white" : current ? "border-[#12b88d] bg-white text-[#08a875]" : "border-[#dcebef] bg-white text-[#9aabb8]"}`}
+              className={`relative z-10 mx-auto flex h-8 w-8 items-center justify-center rounded-full border-2 text-[10px] font-bold sm:text-xs ${complete ? "border-[#0B3D91] bg-[#0B3D91] text-white" : current ? "border-[#0B3D91] bg-white text-[#0B3D91]" : "border-[#dce4ef] bg-white text-[#9aabb8]"}`}
             >
               {complete ? <Check size={15} strokeWidth={3} /> : item}
             </span>
             <span
-              className={`mt-2 block text-[9px] font-bold sm:text-xs ${complete || current ? "text-[#087b61]" : "text-[#9aabb8]"}`}
+              className={`mt-2 block text-[9px] font-bold sm:text-xs ${complete || current ? "text-[#0B3D91]" : "text-[#9aabb8]"}`}
             >
               {label}
             </span>

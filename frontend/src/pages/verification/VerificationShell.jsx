@@ -17,17 +17,17 @@ export default function VerificationShell({
       title={brandTitle}
       description={brandDescription}
     >
-      <section className="mx-auto w-full max-w-140 rounded-3xl bg-white p-6 shadow-[0_18px_50px_rgba(36,103,137,0.12)] sm:p-10">
-        <div className="mb-8">
+      <section className="mx-auto w-full max-w-140 rounded-[24px] border border-[#E6EBF3] border-t-4 border-t-[#22B24C] bg-white p-5 shadow-[0_24px_70px_rgba(10,31,92,0.10)] sm:p-8 lg:p-10">
+        <div className="mb-7">
           <VerificationTimeline currentStep={step} />
         </div>
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#08a875]">
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0B3D91]">
           {eyebrow}
         </p>
-        <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.04em]">
+        <h2 className="mt-2 text-[26px] font-extrabold tracking-[-0.04em] text-[#0A1F5C] sm:text-3xl">
           {title}
         </h2>
-        <p className="mt-2 text-sm leading-6 text-[#71869a]">{description}</p>
+        <p className="mt-2 text-sm leading-6 text-[#64748B]">{description}</p>
         <div className="mt-7">{children}</div>
       </section>
     </BrandedPageLayout>

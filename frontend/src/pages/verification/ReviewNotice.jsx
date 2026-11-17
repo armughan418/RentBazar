@@ -32,30 +32,30 @@ export default function ReviewNotice() {
       description="Your verification appointment is confirmed. Please join the meeting at your selected time with your original ID card."
     >
       <div className="space-y-4">
-        <div className="rounded-xl border border-[#bcebd9] bg-[#effbf5] p-4">
-          <div className="flex items-center gap-3 font-bold text-[#087b61]">
+        <div className="rounded-xl border border-[#BCEBD0] bg-[#EFFBF3] p-4">
+          <div className="flex items-center gap-3 font-bold text-[#177A35]">
             <CalendarCheck size={20} /> Verification request received
           </div>
-          <p className="mt-2 text-sm leading-6 text-[#52718a]">
+          <p className="mt-2 text-sm leading-6 text-[#64748B]">
             Your account has been sent for review. Our team will verify your
             identity during the scheduled video call.
           </p>
         </div>
-        <div className="grid gap-3 rounded-xl bg-[#f4f8fb] p-4 sm:grid-cols-2">
-          <div className="flex items-center gap-2 text-sm font-bold text-[#087b61]">
+        <div className="grid gap-3 rounded-xl bg-[#F3F5F9] p-4 sm:grid-cols-2">
+          <div className="flex items-center gap-2 text-sm font-bold text-[#0B3D91]">
             <Clock3 size={18} />{" "}
             {formatAppointment(appointment.scheduledAt) ||
               "Appointment details unavailable"}
           </div>
         </div>
-        <div className="flex items-start gap-3 rounded-xl border border-[#dcebef] bg-white p-4 text-sm leading-6 text-[#52718a]">
-          <Mail size={19} className="mt-1 shrink-0 text-[#08a875]" />
+        <div className="flex items-start gap-3 rounded-xl border border-[#E6EBF3] bg-[#F7F9FD] p-4 text-sm leading-6 text-[#64748B]">
+          <Mail size={19} className="mt-1 shrink-0 text-[#0B3D91]" />
           Aap aur admin dono ko meeting details aur secure join link email ki
           gayi hai. Call scheduled time par available hogi.
         </div>
         <Link
           to={meetingPath}
-          className="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#0879c9] to-[#18bf6f] font-bold text-white"
+          className="flex h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#0B3D91] font-bold text-white shadow-[0_10px_24px_rgba(11,61,145,0.24)] transition hover:brightness-110"
         >
           <Video size={18} /> Join meeting
         </Link>
